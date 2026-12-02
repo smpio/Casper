@@ -6,11 +6,22 @@ on:
       - main
 jobs:
   deploy:
-    runs-on: ubuntu-18.04
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - uses: TryGhost/action-deploy-theme@v1.4.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+      - name: Build theme archive
+        env:
+          NODE_OPTIONS: --openssl-legacy-provider
+        run: |
+          npm exec --yes --package=yarn@1.22.22 -- yarn install --frozen-lockfile --ignore-engines
+          node_modules/.bin/gulp zip
+          mv dist/smp-casper.zip dist/casper-master.zip
+      - uses: TryGhost/action-deploy-theme@101a83f96f8e54826640a62e8ce47201f8b10d4b # v2.0.0
         with:
           api-url: ${{ secrets.GHOST_ADMIN_API_URL }}
           api-key: ${{ secrets.GHOST_ADMIN_API_KEY }}
-          theme-name: "casper-master"
+          version: v3.0
+          file: dist/casper-master.zip

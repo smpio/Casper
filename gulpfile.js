@@ -111,7 +111,13 @@ const jsWatcher = () => watch("assets/js/**/*.js", js);
 const hbsWatcher = () => watch(["*.hbs", "partials/**/*.hbs"], hbs);
 
 const watcher = parallel(jsWatcher, cssWatcher, hbsWatcher);
-const build = series(css, js);
+const vendor = () => src([
+    "node_modules/jquery/dist/jquery.min.js",
+    "node_modules/@tryghost/content-api/umd/content-api.min.js",
+    "node_modules/dompurify/dist/purify.min.js",
+]).pipe(dest("assets/built/"));
+
+const build = series(css, js, vendor);
 
 exports.build = build;
 exports.zip = series(build, zipper);
