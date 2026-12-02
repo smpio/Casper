@@ -102,6 +102,9 @@
     },
     "dependencies": {
         "@babel/plugin-transform-react-jsx": "^7.10.1",
+        "@tryghost/content-api": "1.4.1",
+        "dompurify": "3.5.0",
+        "jquery": "3.8.0",
         "use-media": "^1.4.0"
     }
 }
